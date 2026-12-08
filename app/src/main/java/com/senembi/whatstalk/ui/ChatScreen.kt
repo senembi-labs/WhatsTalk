@@ -26,10 +26,12 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.Button
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -68,7 +70,14 @@ import kotlin.math.roundToInt
  * painel de respostas possíveis e barra de entrada com microfone.
  */
 @Composable
-fun ChatScreen(vm: ChatViewModel, micGranted: Boolean, withMic: (() -> Unit) -> Unit) {
+fun ChatScreen(
+    vm: ChatViewModel,
+    micGranted: Boolean,
+    withMic: (() -> Unit) -> Unit,
+    onBack: () -> Unit,
+    onNext: (String) -> Unit,
+) {
+    if (vm.sessionOrNull == null) return
     val listState = rememberLazyListState()
     val count = vm.items.size + if (vm.typing) 1 else 0
     LaunchedEffect(count, vm.showSuggestions) {
@@ -76,7 +85,7 @@ fun ChatScreen(vm: ChatViewModel, micGranted: Boolean, withMic: (() -> Unit) -> 
     }
 
     Column(Modifier.fillMaxSize().background(Wt.Bg)) {
-        Header(vm)
+        Header(vm, onBack)
         LazyColumn(
             state = listState,
             modifier = Modifier.weight(1f).fillMaxWidth(),
@@ -100,13 +109,7 @@ fun ChatScreen(vm: ChatViewModel, micGranted: Boolean, withMic: (() -> Unit) -> 
         }
 
         if (vm.session.finished && vm.current?.isEnd == true) {
-            Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(12.dp), contentAlignment = Alignment.Center) {
-                Button(
-                    onClick = { vm.restart() },
-                    shape = RoundedCornerShape(Wt.Radius),
-                    colors = ButtonDefaults.buttonColors(containerColor = Wt.Lime, contentColor = Wt.Ink),
-                ) { Text("RECOMEÇAR LIÇÃO", fontFamily = Wt.Mono) }
-            }
+            EndCard(vm, onBack = onBack, onNext = onNext)
         } else {
             InputBar(vm, micGranted, withMic)
         }
@@ -114,7 +117,7 @@ fun ChatScreen(vm: ChatViewModel, micGranted: Boolean, withMic: (() -> Unit) -> 
 }
 
 @Composable
-private fun Header(vm: ChatViewModel) {
+private fun Header(vm: ChatViewModel, onBack: () -> Unit) {
     val c = vm.lesson.contact
     val status = when {
         vm.speech.listening -> "ouvindo você…"
@@ -122,9 +125,12 @@ private fun Header(vm: ChatViewModel) {
         else -> c.status
     }
     Row(
-        Modifier.fillMaxWidth().background(Wt.Ink).statusBarsPadding().padding(horizontal = 12.dp, vertical = 10.dp),
+        Modifier.fillMaxWidth().background(Wt.Ink).statusBarsPadding().padding(start = 2.dp, end = 4.dp, top = 8.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        IconButton(onClick = onBack) {
+            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Voltar às conversas", tint = Wt.Paper)
+        }
         Box(Modifier.size(42.dp).background(Wt.Lime, CircleShape), contentAlignment = Alignment.Center) {
             Text(c.avatar, fontFamily = Wt.Title, fontSize = 22.sp, color = Wt.Ink)
         }
@@ -354,4 +360,52 @@ private fun RoundIcon(onClick: () -> Unit, active: Boolean, description: String,
             .semantics { contentDescription = description },
         contentAlignment = Alignment.Center,
     ) { content() }
+}
+
+@Composable
+private fun EndCard(vm: ChatViewModel, onBack: () -> Unit, onNext: (String) -> Unit) {
+    val next = vm.nextLesson
+    Surface(
+        color = Wt.Surface,
+        shape = RoundedCornerShape(topStart = Wt.Radius, topEnd = Wt.Radius),
+        shadowElevation = 6.dp,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(
+            Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Label("lição concluída", color = Wt.LimeDeep)
+            vm.lastScore?.let {
+                Text("$it%", fontFamily = Wt.Title, fontSize = 34.sp, color = Wt.Ink)
+                Text(
+                    when {
+                        it >= 90 -> "Excelente! Você respondeu quase tudo de primeira."
+                        it >= 60 -> "Muito bem! Repita para falar com mais naturalidade."
+                        else -> "Boa prática! Repetir a conversa ajuda a fixar as frases."
+                    },
+                    fontSize = 13.sp, color = Wt.Muted, textAlign = TextAlign.Center,
+                )
+            }
+            Spacer(Modifier.size(10.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(onClick = { vm.restart() }, shape = RoundedCornerShape(Wt.Radius)) {
+                    Text("REPETIR", fontFamily = Wt.Mono, color = Wt.Ink)
+                }
+                if (next != null) {
+                    Button(
+                        onClick = { onNext(next.id) },
+                        shape = RoundedCornerShape(Wt.Radius),
+                        colors = ButtonDefaults.buttonColors(containerColor = Wt.Lime, contentColor = Wt.Ink),
+                    ) { Text("PRÓXIMA: ${next.contact.name.uppercase()}", fontFamily = Wt.Mono) }
+                } else {
+                    Button(
+                        onClick = onBack,
+                        shape = RoundedCornerShape(Wt.Radius),
+                        colors = ButtonDefaults.buttonColors(containerColor = Wt.Lime, contentColor = Wt.Ink),
+                    ) { Text("CONVERSAS", fontFamily = Wt.Mono) }
+                }
+            }
+        }
+    }
 }

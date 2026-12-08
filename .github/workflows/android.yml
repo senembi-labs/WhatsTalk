@@ -11,14 +11,19 @@ permissions:
 
 jobs:
   build:
-    # Runner hospedado no GitHub (não depende do PC do Felipe ligado).
-    # Para usar o runner self-hosted, troque por: [self-hosted, windows, android]
-    # (ajustando o shell, como no 3Drawn-App).
+    # Runner hospedado no GitHub. O repositório é PÚBLICO: não usar o runner self-hosted do PC
+    # (um PR de terceiros poderia rodar código no PC).
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: write
     env:
       VERSION_CODE: ${{ github.run_number }}
-      VERSION_NAME: 0.1.${{ github.run_number }}
+      VERSION_NAME: 1.0.${{ github.run_number }}
+      # IDs do AdMob (não são segredo). Vazio = padrão do app/build.gradle.kts (IDs de teste).
+      ADMOB_APP_ID: ${{ vars.ADMOB_APP_ID }}
+      ADMOB_BANNER: ${{ vars.ADMOB_BANNER }}
+      ADMOB_INTERSTITIAL: ${{ vars.ADMOB_INTERSTITIAL }}
     steps:
       - uses: actions/checkout@v4
 
@@ -27,8 +32,7 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      # O ubuntu-latest já traz o Android SDK (ANDROID_HOME) com as licenças aceitas;
-      # o android-actions/setup-android@v3 falhava procurando o pacote obsoleto "tools".
+      # O ubuntu-latest já traz o Android SDK (ANDROID_HOME) com as licenças aceitas.
       - name: Android SDK
         run: |
           echo "ANDROID_HOME=$ANDROID_HOME"
@@ -36,19 +40,40 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      # Motor de diálogo (JVM pura) + validação das lições embutidas.
+      # Motor de diálogo (JVM pura) + validação de todas as lições embutidas.
       - name: Testes do motor
         run: ./gradlew :engine:test --stacktrace
 
-      - name: APK de teste (debug)
-        run: ./gradlew :app:assembleDebug --stacktrace
+      - name: APK de teste (debug) e bundle da Play (release, sem assinatura)
+        run: ./gradlew :app:assembleDebug :app:bundleRelease --stacktrace
 
-      - name: Publicar APK como artefato
+      - name: Organizar saídas
+        run: |
+          mkdir -p out
+          cp app/build/outputs/apk/debug/*.apk "out/whatstalk-${VERSION_NAME}-debug.apk"
+          cp app/build/outputs/bundle/release/*.aab "out/whatstalk-play-${VERSION_NAME}-unsigned.aab"
+          ls -la out
+
+      - name: Publicar como artefato
         uses: actions/upload-artifact@v4
+        continue-on-error: true
         with:
-          name: whatstalk-${{ env.VERSION_NAME }}-debug
-          path: app/build/outputs/apk/debug/*.apk
-          retention-days: 14
+          name: whatstalk-${{ env.VERSION_NAME }}
+          path: out/*
+          retention-days: 7
+
+      # No push para main: pré-release com o APK de teste e o .aab SEM assinatura.
+      # O .aab é assinado com a chave de upload da Play pelo workflow
+      # "WhatsTalk - assinar .aab da Play" do 3Drawn-App (onde ficam os secrets da chave).
+      - name: Pré-release (main)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v${VERSION_NAME}"
+          gh release create "$TAG" out/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "WhatsTalk ${VERSION_NAME}" \
+            --notes "Build ${VERSION_NAME} (versionCode ${VERSION_CODE}). APK de teste (debug) para instalar direto. O .aab está SEM assinatura: a versão para a Play sai assinada pelo workflow do 3Drawn-App."
 
       - name: Relatório dos testes (se falhar)
         if: failure()

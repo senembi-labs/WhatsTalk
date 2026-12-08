@@ -1,0 +1,197 @@
+{
+  "id": "en-09-interview",
+  "language": "en-US",
+  "base": "pt-BR",
+  "title": "Entrevista de emprego",
+  "contact": {
+    "name": "Rachel",
+    "avatar": "R",
+    "status": "recrutadora da TechNova"
+  },
+  "start": "start",
+  "blocks": [
+    {
+      "id": "start",
+      "say": {
+        "text": "Thanks for coming in. Can you tell me a little about yourself?",
+        "pt": "Obrigada por vir. Pode me contar um pouco sobre você?"
+      },
+      "hint": "Diga sua profissão e experiência.",
+      "replies": [
+        {
+          "say": "I'm an engineer with five years of experience.",
+          "pt": "Sou engenheiro com cinco anos de experiência.",
+          "accept": [
+            "i am an engineer with five years experience",
+            "i'm an engineer with 5 years of experience",
+            "i have five years of experience"
+          ],
+          "acceptPt": [
+            "sou engenheiro com cinco anos de experiencia",
+            "tenho cinco anos de experiencia"
+          ],
+          "next": "why"
+        },
+        {
+          "say": "I just finished university.",
+          "pt": "Acabei de terminar a faculdade.",
+          "accept": [
+            "i just graduated",
+            "i recently graduated",
+            "i finished college"
+          ],
+          "acceptPt": [
+            "acabei de me formar",
+            "terminei a faculdade"
+          ],
+          "next": "why"
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "say": {
+        "text": "Interesting. Why do you want to work here?",
+        "pt": "Interessante. Por que você quer trabalhar aqui?"
+      },
+      "hint": "Diga por que quer a vaga.",
+      "replies": [
+        {
+          "say": "I want to learn and grow with the team.",
+          "pt": "Quero aprender e crescer com a equipe.",
+          "accept": [
+            "to learn and grow",
+            "i want to grow with the team",
+            "i want to learn"
+          ],
+          "acceptPt": [
+            "quero aprender e crescer",
+            "quero crescer com a equipe"
+          ],
+          "next": "strength"
+        },
+        {
+          "say": "I like your products.",
+          "pt": "Eu gosto dos produtos de vocês.",
+          "accept": [
+            "i love your products",
+            "because i like your products",
+            "your products are great"
+          ],
+          "acceptPt": [
+            "gosto dos produtos de voces",
+            "gosto dos produtos"
+          ],
+          "next": "strength"
+        }
+      ]
+    },
+    {
+      "id": "strength",
+      "say": {
+        "text": "What is your biggest strength?",
+        "pt": "Qual é o seu maior ponto forte?"
+      },
+      "hint": "Diga um ponto forte.",
+      "replies": [
+        {
+          "say": "I'm good at solving problems.",
+          "pt": "Sou bom em resolver problemas.",
+          "accept": [
+            "solving problems",
+            "problem solving",
+            "i solve problems well"
+          ],
+          "acceptPt": [
+            "resolver problemas",
+            "sou bom em resolver problemas"
+          ],
+          "next": "questions"
+        },
+        {
+          "say": "I work well in a team.",
+          "pt": "Trabalho bem em equipe.",
+          "accept": [
+            "teamwork",
+            "i'm a team player",
+            "working in a team"
+          ],
+          "acceptPt": [
+            "trabalho bem em equipe",
+            "trabalho em equipe"
+          ],
+          "next": "questions"
+        }
+      ]
+    },
+    {
+      "id": "questions",
+      "say": {
+        "text": "Great. Do you have any questions for us?",
+        "pt": "Ótimo. Você tem alguma pergunta para nós?"
+      },
+      "hint": "Pergunte quando terá a resposta ou diga que não tem perguntas.",
+      "replies": [
+        {
+          "say": "When will I hear back from you?",
+          "pt": "Quando terei uma resposta?",
+          "accept": [
+            "when will i hear from you",
+            "when do you decide",
+            "what are the next steps"
+          ],
+          "acceptPt": [
+            "quando tenho resposta",
+            "quais sao os proximos passos"
+          ],
+          "next": "answer"
+        },
+        {
+          "say": "No, I think you covered everything.",
+          "pt": "Não, acho que você explicou tudo.",
+          "accept": [
+            "no questions",
+            "no thank you",
+            "not right now"
+          ],
+          "acceptPt": [
+            "nao acho que explicou tudo",
+            "nao tenho perguntas"
+          ],
+          "next": "answer"
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "say": {
+        "text": "We'll contact you by Friday. Thank you for your time.",
+        "pt": "Entraremos em contato até sexta. Obrigada pelo seu tempo."
+      },
+      "hint": "Agradeça a oportunidade.",
+      "replies": [
+        {
+          "say": "Thank you for the opportunity.",
+          "pt": "Obrigado pela oportunidade.",
+          "accept": [
+            "thanks for the opportunity",
+            "thank you",
+            "thank you so much"
+          ],
+          "acceptPt": [
+            "obrigado pela oportunidade",
+            "obrigado"
+          ],
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "say": {
+        "text": "It was a pleasure. Have a great day!",
+        "pt": "Foi um prazer. Tenha um ótimo dia!"
+      }
+    }
+  ]
+}

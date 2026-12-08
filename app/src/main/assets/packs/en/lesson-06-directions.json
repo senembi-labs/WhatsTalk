@@ -1,0 +1,174 @@
+{
+  "id": "en-06-directions",
+  "language": "en-US",
+  "base": "pt-BR",
+  "title": "Pedindo direções",
+  "contact": {
+    "name": "Jack",
+    "avatar": "J",
+    "status": "pessoa na rua"
+  },
+  "start": "start",
+  "blocks": [
+    {
+      "id": "start",
+      "say": {
+        "text": "Hi! You look lost. Can I help you?",
+        "pt": "Oi! Você parece perdido. Posso ajudar?"
+      },
+      "hint": "Pergunte onde fica a estação de metrô.",
+      "replies": [
+        {
+          "say": "Where is the subway station?",
+          "pt": "Onde fica a estação de metrô?",
+          "accept": [
+            "where's the subway",
+            "subway station please",
+            "how do i get to the subway",
+            "where is the metro"
+          ],
+          "acceptPt": [
+            "onde fica o metro",
+            "onde e a estacao de metro"
+          ],
+          "next": "subway"
+        },
+        {
+          "say": "Is there a pharmacy near here?",
+          "pt": "Tem uma farmácia aqui perto?",
+          "accept": [
+            "is there a drugstore near here",
+            "where is a pharmacy",
+            "pharmacy near here"
+          ],
+          "acceptPt": [
+            "tem farmacia aqui perto",
+            "onde tem uma farmacia"
+          ],
+          "next": "pharmacy"
+        }
+      ]
+    },
+    {
+      "id": "subway",
+      "say": {
+        "text": "Go straight for two blocks and turn left. It's next to the bank.",
+        "pt": "Siga reto por duas quadras e vire à esquerda. Fica ao lado do banco."
+      },
+      "hint": "Peça para repetir ou pergunte se é longe.",
+      "replies": [
+        {
+          "say": "Could you repeat that, please?",
+          "pt": "Pode repetir, por favor?",
+          "accept": [
+            "can you repeat please",
+            "sorry repeat please",
+            "say that again please"
+          ],
+          "acceptPt": [
+            "pode repetir",
+            "repete por favor"
+          ],
+          "next": "repeat"
+        },
+        {
+          "say": "Is it far from here?",
+          "pt": "É longe daqui?",
+          "accept": [
+            "is it far",
+            "how far is it",
+            "is it close"
+          ],
+          "acceptPt": [
+            "e longe",
+            "e longe daqui",
+            "e perto"
+          ],
+          "next": "far"
+        }
+      ]
+    },
+    {
+      "id": "pharmacy",
+      "say": {
+        "text": "Yes, there's one around the corner, across from the park.",
+        "pt": "Sim, tem uma virando a esquina, em frente ao parque."
+      },
+      "hint": "Pergunte se é longe.",
+      "replies": [
+        {
+          "say": "Is it far from here?",
+          "pt": "É longe daqui?",
+          "accept": [
+            "is it far",
+            "how far is it",
+            "is it close"
+          ],
+          "acceptPt": [
+            "e longe",
+            "e longe daqui",
+            "e perto"
+          ],
+          "next": "far"
+        }
+      ]
+    },
+    {
+      "id": "repeat",
+      "say": {
+        "text": "Sure. Two blocks straight, then left. Next to the bank.",
+        "pt": "Claro. Duas quadras reto, depois à esquerda. Ao lado do banco."
+      },
+      "hint": "Pergunte se é longe.",
+      "replies": [
+        {
+          "say": "Is it far from here?",
+          "pt": "É longe daqui?",
+          "accept": [
+            "is it far",
+            "how far is it",
+            "is it close"
+          ],
+          "acceptPt": [
+            "e longe",
+            "e longe daqui",
+            "e perto"
+          ],
+          "next": "far"
+        }
+      ]
+    },
+    {
+      "id": "far",
+      "say": {
+        "text": "Not at all. It's about a five-minute walk.",
+        "pt": "Nem um pouco. Uns cinco minutos a pé."
+      },
+      "hint": "Agradeça a ajuda.",
+      "replies": [
+        {
+          "say": "Thanks for your help!",
+          "pt": "Obrigado pela ajuda!",
+          "accept": [
+            "thank you for your help",
+            "thanks a lot",
+            "thank you"
+          ],
+          "acceptPt": [
+            "obrigado pela ajuda",
+            "obrigado",
+            "valeu"
+          ],
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "say": {
+        "text": "No problem. Have a good day!",
+        "pt": "Imagina. Tenha um bom dia!"
+      }
+    }
+  ]
+}

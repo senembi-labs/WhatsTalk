@@ -2,6 +2,17 @@
   "id": "en-basic",
   "language": "en-US",
   "title": "Inglês básico",
-  "version": 1,
-  "lessons": ["lesson-01-cafe.json"]
+  "version": 2,
+  "lessons": [
+    "lesson-01-cafe.json",
+    "lesson-02-intro.json",
+    "lesson-03-restaurant.json",
+    "lesson-04-airport.json",
+    "lesson-05-hotel.json",
+    "lesson-06-directions.json",
+    "lesson-07-shopping.json",
+    "lesson-08-doctor.json",
+    "lesson-09-interview.json",
+    "lesson-10-weekend.json"
+  ]
 }

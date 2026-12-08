@@ -1,0 +1,203 @@
+{
+  "id": "en-02-intro",
+  "language": "en-US",
+  "base": "pt-BR",
+  "title": "Apresentações",
+  "contact": {
+    "name": "Liam",
+    "avatar": "L",
+    "status": "colega novo do curso"
+  },
+  "start": "hi",
+  "blocks": [
+    {
+      "id": "hi",
+      "say": {
+        "text": "Hi! I'm Liam. I'm new here. What's your name?",
+        "pt": "Oi! Eu sou o Liam. Sou novo aqui. Qual é o seu nome?"
+      },
+      "hint": "Diga o seu nome.",
+      "replies": [
+        {
+          "say": "My name is Lucas.",
+          "pt": "Meu nome é Lucas.",
+          "accept": [
+            "i am lucas",
+            "my name's lucas",
+            "it's lucas",
+            "call me lucas"
+          ],
+          "acceptPt": [
+            "meu nome e lucas",
+            "eu sou o lucas",
+            "me chamo lucas"
+          ],
+          "next": "from"
+        },
+        {
+          "say": "Nice to meet you, Liam. I'm Ana.",
+          "pt": "Prazer, Liam. Eu sou a Ana.",
+          "accept": [
+            "nice to meet you i'm ana",
+            "i'm ana",
+            "my name is ana"
+          ],
+          "acceptPt": [
+            "prazer eu sou a ana",
+            "meu nome e ana"
+          ],
+          "next": "from"
+        }
+      ]
+    },
+    {
+      "id": "from",
+      "say": {
+        "text": "Nice to meet you! Where are you from?",
+        "pt": "Prazer em conhecer você! De onde você é?"
+      },
+      "hint": "Diga de onde você é.",
+      "replies": [
+        {
+          "say": "I'm from Brazil.",
+          "pt": "Eu sou do Brasil.",
+          "accept": [
+            "from brazil",
+            "i am from brazil",
+            "i come from brazil"
+          ],
+          "acceptPt": [
+            "sou do brasil",
+            "eu sou brasileiro",
+            "eu sou brasileira"
+          ],
+          "next": "city"
+        },
+        {
+          "say": "I'm from São Paulo.",
+          "pt": "Eu sou de São Paulo.",
+          "accept": [
+            "from sao paulo",
+            "i live in sao paulo"
+          ],
+          "acceptPt": [
+            "sou de sao paulo",
+            "moro em sao paulo"
+          ],
+          "next": "city"
+        }
+      ]
+    },
+    {
+      "id": "city",
+      "say": {
+        "text": "Cool! I've never been there. What do you do?",
+        "pt": "Legal! Nunca fui lá. O que você faz?"
+      },
+      "hint": "Diga sua profissão ou se você estuda.",
+      "replies": [
+        {
+          "say": "I'm an engineer.",
+          "pt": "Eu sou engenheiro.",
+          "accept": [
+            "i am an engineer",
+            "i work as an engineer",
+            "engineer"
+          ],
+          "acceptPt": [
+            "sou engenheiro",
+            "sou engenheira",
+            "trabalho como engenheiro"
+          ],
+          "next": "why"
+        },
+        {
+          "say": "I'm a student.",
+          "pt": "Eu sou estudante.",
+          "accept": [
+            "i am a student",
+            "i study",
+            "student"
+          ],
+          "acceptPt": [
+            "sou estudante",
+            "eu estudo"
+          ],
+          "next": "why"
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "say": {
+        "text": "Nice! And why are you learning English?",
+        "pt": "Legal! E por que você está aprendendo inglês?"
+      },
+      "hint": "Diga o motivo: trabalho ou viagem.",
+      "replies": [
+        {
+          "say": "I need English for work.",
+          "pt": "Eu preciso de inglês para o trabalho.",
+          "accept": [
+            "for work",
+            "i need it for work",
+            "for my job"
+          ],
+          "acceptPt": [
+            "preciso para o trabalho",
+            "para o trabalho",
+            "por causa do trabalho"
+          ],
+          "next": "bye"
+        },
+        {
+          "say": "I want to travel.",
+          "pt": "Eu quero viajar.",
+          "accept": [
+            "to travel",
+            "because i want to travel",
+            "i like to travel"
+          ],
+          "acceptPt": [
+            "quero viajar",
+            "para viajar"
+          ],
+          "next": "bye"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "say": {
+        "text": "That's great. Well, class is starting. See you later!",
+        "pt": "Que ótimo. Bom, a aula vai começar. Até mais!"
+      },
+      "hint": "Despeça-se.",
+      "replies": [
+        {
+          "say": "See you later!",
+          "pt": "Até mais!",
+          "accept": [
+            "see you",
+            "bye see you later",
+            "see you soon",
+            "bye"
+          ],
+          "acceptPt": [
+            "ate mais",
+            "tchau ate mais",
+            "ate logo"
+          ],
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "say": {
+        "text": "Bye! It was nice talking to you.",
+        "pt": "Tchau! Foi bom conversar com você."
+      }
+    }
+  ]
+}

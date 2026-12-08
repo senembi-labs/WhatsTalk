@@ -1,0 +1,228 @@
+{
+  "id": "en-10-weekend",
+  "language": "en-US",
+  "base": "pt-BR",
+  "title": "Planos do fim de semana",
+  "contact": {
+    "name": "Noah",
+    "avatar": "N",
+    "status": "amigo"
+  },
+  "start": "hey",
+  "blocks": [
+    {
+      "id": "hey",
+      "say": {
+        "text": "Hey! Any plans for the weekend?",
+        "pt": "E aí! Algum plano para o fim de semana?"
+      },
+      "hint": "Diga seus planos.",
+      "replies": [
+        {
+          "say": "I'm going to the beach.",
+          "pt": "Vou à praia.",
+          "accept": [
+            "going to the beach",
+            "the beach",
+            "i will go to the beach"
+          ],
+          "acceptPt": [
+            "vou a praia",
+            "vou para a praia"
+          ],
+          "next": "beach"
+        },
+        {
+          "say": "Not really. I'll stay home.",
+          "pt": "Não muito. Vou ficar em casa.",
+          "accept": [
+            "i'll stay home",
+            "no plans",
+            "staying home",
+            "not really"
+          ],
+          "acceptPt": [
+            "vou ficar em casa",
+            "nenhum plano",
+            "nada"
+          ],
+          "next": "home"
+        }
+      ]
+    },
+    {
+      "id": "beach",
+      "say": {
+        "text": "Nice! I hope the weather is good. Who are you going with?",
+        "pt": "Legal! Espero que o tempo esteja bom. Vai com quem?"
+      },
+      "hint": "Diga com quem vai.",
+      "replies": [
+        {
+          "say": "With my family.",
+          "pt": "Com a minha família.",
+          "accept": [
+            "my family",
+            "with family",
+            "i'm going with my family"
+          ],
+          "acceptPt": [
+            "com a minha familia",
+            "com a familia"
+          ],
+          "next": "invite"
+        },
+        {
+          "say": "With some friends.",
+          "pt": "Com alguns amigos.",
+          "accept": [
+            "with friends",
+            "my friends",
+            "some friends"
+          ],
+          "acceptPt": [
+            "com amigos",
+            "com uns amigos"
+          ],
+          "next": "invite"
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "say": {
+        "text": "That sounds relaxing. What do you like to do at home?",
+        "pt": "Parece relaxante. O que você gosta de fazer em casa?"
+      },
+      "hint": "Diga o que gosta de fazer.",
+      "replies": [
+        {
+          "say": "I like to watch movies.",
+          "pt": "Gosto de assistir filmes.",
+          "accept": [
+            "watch movies",
+            "i watch movies",
+            "movies"
+          ],
+          "acceptPt": [
+            "gosto de ver filmes",
+            "assistir filmes"
+          ],
+          "next": "invite"
+        },
+        {
+          "say": "I like to cook.",
+          "pt": "Gosto de cozinhar.",
+          "accept": [
+            "cooking",
+            "i cook",
+            "i love cooking"
+          ],
+          "acceptPt": [
+            "gosto de cozinhar",
+            "cozinhar"
+          ],
+          "next": "invite"
+        }
+      ]
+    },
+    {
+      "id": "invite",
+      "say": {
+        "text": "Cool. Hey, do you want to get lunch on Sunday?",
+        "pt": "Legal. Ei, quer almoçar no domingo?"
+      },
+      "hint": "Aceite ou recuse o convite.",
+      "replies": [
+        {
+          "say": "Sure, that sounds great!",
+          "pt": "Claro, parece ótimo!",
+          "accept": [
+            "sure",
+            "yes sounds great",
+            "yes i'd love to",
+            "of course"
+          ],
+          "acceptPt": [
+            "claro",
+            "sim parece otimo",
+            "quero sim"
+          ],
+          "next": "time"
+        },
+        {
+          "say": "Sorry, I can't this Sunday.",
+          "pt": "Desculpe, não posso neste domingo.",
+          "accept": [
+            "sorry i can't",
+            "i can not on sunday",
+            "maybe next week"
+          ],
+          "acceptPt": [
+            "desculpe nao posso",
+            "nao posso no domingo"
+          ],
+          "next": "later"
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "say": {
+        "text": "Awesome! How about noon at the Italian place?",
+        "pt": "Ótimo! Que tal meio-dia no italiano?"
+      },
+      "hint": "Confirme.",
+      "replies": [
+        {
+          "say": "Perfect. See you there!",
+          "pt": "Perfeito. Te vejo lá!",
+          "accept": [
+            "perfect",
+            "see you there",
+            "ok see you then",
+            "sounds good"
+          ],
+          "acceptPt": [
+            "perfeito",
+            "te vejo la",
+            "combinado"
+          ],
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "later",
+      "say": {
+        "text": "No worries. Maybe next weekend then!",
+        "pt": "Sem problema. Quem sabe no próximo fim de semana!"
+      },
+      "hint": "Concorde.",
+      "replies": [
+        {
+          "say": "Yes, next weekend!",
+          "pt": "Sim, no próximo fim de semana!",
+          "accept": [
+            "next weekend",
+            "sure next weekend",
+            "sounds good"
+          ],
+          "acceptPt": [
+            "sim no proximo",
+            "proximo fim de semana",
+            "combinado"
+          ],
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "say": {
+        "text": "Talk to you later. Have fun!",
+        "pt": "Falamos depois. Divirta-se!"
+      }
+    }
+  ]
+}

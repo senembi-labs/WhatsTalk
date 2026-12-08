@@ -4,8 +4,36 @@ App Android da Senembi T-Apps para praticar idiomas conversando por áudio, numa
 mensagens. **Sem IA generativa**: toda fala do contato está escrita em pacotes de lição; o app só
 reconhece a fala do usuário e escolhe o próximo bloco da conversa.
 
-> Estado: **esboço funcional** (protótipo). Nome, monetização e demais decisões ainda a confirmar
-> na nota "Projetos - App de Idiomas" do Second Brain.
+> Estado: **1.0 para a Play** (dez/2026): 10 conversas de inglês básico, progresso local, anúncios AdMob.
+> Decisões do projeto na nota "Projetos - WhatsTalk" do Second Brain (110204).
+
+## Telas
+
+- **Conversas**: lista estilo app de mensagens; cada lição é um contato. Progresso do curso,
+  sequência de dias, aproveitamento por conversa (✓ %) e banner de anúncio embaixo.
+- **Conversa**: chat por voz (ou digitando), tradução ao tocar no balão, "não sei dizer" em português,
+  respostas possíveis (i), cartão de fim com aproveitamento, Repetir e Próxima.
+- **Sobre**: como usar, microfone/privacidade, atalho para instalar o reconhecimento offline,
+  política de privacidade, privacidade dos anúncios (UMP) e zerar progresso.
+
+## Anúncios (AdMob)
+
+- Banner adaptativo só na lista de conversas; intersticial ao **sair** de uma conversa concluída,
+  no máximo 1 a cada 3 min. Nunca no meio da conversa.
+- Consentimento pelo UMP (formulário só onde a lei exige; "Privacidade dos anúncios" no Sobre).
+- IDs em `app/build.gradle.kts` (`cfg(...)`): padrão = IDs de **teste** do Google. Para produção,
+  trocar os padrões ou criar as variáveis do repositório `ADMOB_APP_ID`, `ADMOB_BANNER`,
+  `ADMOB_INTERSTITIAL` (Settings › Secrets and variables › Actions › Variables). Não são segredo.
+
+## Release para a Play
+
+1. Merge na `main` → CI gera `whatstalk-play-<versão>-unsigned.aab` + APK de teste numa
+   pré-release deste repositório (`v1.0.N`; versionCode = número do run).
+2. No **3Drawn-App**, Actions › "WhatsTalk - assinar .aab da Play" › Run workflow: assina com a
+   chave de upload da Play (a mesma do 3Drawn e do Pizza 3D) e publica numa pré-release privada
+   `whatstalk-play-v<versão>`. Esse é o arquivo para o Play Console.
+
+Nenhuma chave, senha ou token fica neste repositório (ele é público).
 
 ## Como funciona
 
@@ -64,7 +92,7 @@ O app não envia áudio a servidor nenhum.
 ./gradlew :app:assembleDebug  # APK de teste
 ```
 
-O CI (`.github/workflows/android.yml`) roda os dois a cada PR e publica o APK como artefato.
+O CI (`.github/workflows/android.yml`) roda os testes, o APK de teste e o `bundleRelease` a cada PR.
 
 - applicationId: `com.senembi.whatstalk`
 - minSdk 26, target/compileSdk 36
