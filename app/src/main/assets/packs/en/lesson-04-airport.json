@@ -1,0 +1,214 @@
+{
+  "id": "en-04-airport",
+  "language": "en-US",
+  "base": "pt-BR",
+  "title": "No aeroporto",
+  "contact": {
+    "name": "Mr. Carter",
+    "avatar": "C",
+    "status": "check-in da SkyAir"
+  },
+  "start": "pass",
+  "blocks": [
+    {
+      "id": "pass",
+      "say": {
+        "text": "Good morning. May I see your passport, please?",
+        "pt": "Bom dia. Posso ver o seu passaporte, por favor?"
+      },
+      "hint": "Entregue o passaporte.",
+      "replies": [
+        {
+          "say": "Sure, here it is.",
+          "pt": "Claro, aqui está.",
+          "accept": [
+            "here you are",
+            "here it is",
+            "sure here you go",
+            "yes here"
+          ],
+          "acceptPt": [
+            "claro aqui esta",
+            "aqui esta"
+          ],
+          "next": "bags"
+        }
+      ]
+    },
+    {
+      "id": "bags",
+      "say": {
+        "text": "Thank you. Are you checking any bags?",
+        "pt": "Obrigado. Vai despachar alguma mala?"
+      },
+      "hint": "Diga se vai despachar mala.",
+      "replies": [
+        {
+          "say": "Yes, one bag.",
+          "pt": "Sim, uma mala.",
+          "accept": [
+            "yes one suitcase",
+            "one bag",
+            "just one bag",
+            "yes 1 bag"
+          ],
+          "acceptPt": [
+            "sim uma mala",
+            "uma mala"
+          ],
+          "next": "seat"
+        },
+        {
+          "say": "No, just carry-on.",
+          "pt": "Não, só bagagem de mão.",
+          "accept": [
+            "no just a carry on",
+            "only hand luggage",
+            "no bags",
+            "no just this one"
+          ],
+          "acceptPt": [
+            "nao so bagagem de mao",
+            "so bagagem de mao",
+            "nao"
+          ],
+          "next": "seat"
+        }
+      ]
+    },
+    {
+      "id": "seat",
+      "say": {
+        "text": "Would you like a window or an aisle seat?",
+        "pt": "Prefere assento na janela ou no corredor?"
+      },
+      "hint": "Escolha o assento.",
+      "replies": [
+        {
+          "say": "A window seat, please.",
+          "pt": "Janela, por favor.",
+          "accept": [
+            "window please",
+            "window",
+            "by the window"
+          ],
+          "acceptPt": [
+            "janela",
+            "na janela"
+          ],
+          "next": "gate"
+        },
+        {
+          "say": "An aisle seat, please.",
+          "pt": "Corredor, por favor.",
+          "accept": [
+            "aisle please",
+            "aisle",
+            "on the aisle"
+          ],
+          "acceptPt": [
+            "corredor",
+            "no corredor"
+          ],
+          "next": "gate"
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "say": {
+        "text": "Here's your boarding pass. Do you have any questions?",
+        "pt": "Aqui está o seu cartão de embarque. Tem alguma dúvida?"
+      },
+      "hint": "Pergunte qual é o portão ou a hora do embarque.",
+      "replies": [
+        {
+          "say": "Which gate is it?",
+          "pt": "Qual é o portão?",
+          "accept": [
+            "what gate",
+            "which gate",
+            "where is the gate"
+          ],
+          "acceptPt": [
+            "qual e o portao",
+            "qual portao",
+            "onde e o portao"
+          ],
+          "next": "gateinfo"
+        },
+        {
+          "say": "What time is boarding?",
+          "pt": "Que horas é o embarque?",
+          "accept": [
+            "when is boarding",
+            "what time do we board",
+            "boarding time"
+          ],
+          "acceptPt": [
+            "que horas e o embarque",
+            "quando e o embarque"
+          ],
+          "next": "timeinfo"
+        }
+      ]
+    },
+    {
+      "id": "gateinfo",
+      "say": {
+        "text": "Gate twelve. Boarding starts at ten thirty.",
+        "pt": "Portão doze. O embarque começa às dez e meia."
+      },
+      "hint": "Agradeça.",
+      "replies": [
+        {
+          "say": "Thank you very much!",
+          "pt": "Muito obrigado!",
+          "accept": [
+            "thank you",
+            "thanks a lot",
+            "thanks"
+          ],
+          "acceptPt": [
+            "muito obrigado",
+            "obrigado",
+            "obrigada"
+          ],
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "timeinfo",
+      "say": {
+        "text": "Boarding starts at ten thirty, at gate twelve.",
+        "pt": "O embarque começa às dez e meia, no portão doze."
+      },
+      "hint": "Agradeça.",
+      "replies": [
+        {
+          "say": "Thank you very much!",
+          "pt": "Muito obrigado!",
+          "accept": [
+            "thank you",
+            "thanks a lot",
+            "thanks"
+          ],
+          "acceptPt": [
+            "muito obrigado",
+            "obrigado",
+            "obrigada"
+          ],
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "say": {
+        "text": "You're welcome. Have a nice flight!",
+        "pt": "De nada. Tenha um bom voo!"
+      }
+    }
+  ]
+}

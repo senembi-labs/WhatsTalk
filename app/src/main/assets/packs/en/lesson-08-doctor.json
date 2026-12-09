@@ -1,0 +1,189 @@
+{
+  "id": "en-08-doctor",
+  "language": "en-US",
+  "base": "pt-BR",
+  "title": "No médico",
+  "contact": {
+    "name": "Dr. Patel",
+    "avatar": "P",
+    "status": "clínica Northside"
+  },
+  "start": "how",
+  "blocks": [
+    {
+      "id": "how",
+      "say": {
+        "text": "Hello. What seems to be the problem today?",
+        "pt": "Olá. Qual parece ser o problema hoje?"
+      },
+      "hint": "Diga o que está sentindo.",
+      "replies": [
+        {
+          "say": "I have a headache.",
+          "pt": "Estou com dor de cabeça.",
+          "accept": [
+            "headache",
+            "my head hurts",
+            "i've got a headache"
+          ],
+          "acceptPt": [
+            "estou com dor de cabeca",
+            "dor de cabeca",
+            "minha cabeca doi"
+          ],
+          "next": "since"
+        },
+        {
+          "say": "I have a sore throat.",
+          "pt": "Estou com dor de garganta.",
+          "accept": [
+            "sore throat",
+            "my throat hurts",
+            "i've got a sore throat"
+          ],
+          "acceptPt": [
+            "dor de garganta",
+            "minha garganta doi"
+          ],
+          "next": "since"
+        }
+      ]
+    },
+    {
+      "id": "since",
+      "say": {
+        "text": "I see. How long have you felt like this?",
+        "pt": "Entendo. Há quanto tempo você está assim?"
+      },
+      "hint": "Diga há quanto tempo.",
+      "replies": [
+        {
+          "say": "Since yesterday.",
+          "pt": "Desde ontem.",
+          "accept": [
+            "since yesterday morning",
+            "from yesterday",
+            "one day"
+          ],
+          "acceptPt": [
+            "desde ontem",
+            "faz um dia"
+          ],
+          "next": "fever"
+        },
+        {
+          "say": "For three days.",
+          "pt": "Há três dias.",
+          "accept": [
+            "three days",
+            "for 3 days",
+            "about three days"
+          ],
+          "acceptPt": [
+            "tres dias",
+            "faz tres dias",
+            "ha tres dias"
+          ],
+          "next": "fever"
+        }
+      ]
+    },
+    {
+      "id": "fever",
+      "say": {
+        "text": "Do you have a fever?",
+        "pt": "Você está com febre?"
+      },
+      "hint": "Responda se tem febre.",
+      "replies": [
+        {
+          "say": "Yes, a little.",
+          "pt": "Sim, um pouco.",
+          "accept": [
+            "yes a bit",
+            "a little",
+            "yes i do",
+            "yes"
+          ],
+          "acceptPt": [
+            "sim um pouco",
+            "um pouco",
+            "sim"
+          ],
+          "next": "rx"
+        },
+        {
+          "say": "No, I don't.",
+          "pt": "Não, não estou.",
+          "accept": [
+            "no",
+            "no fever",
+            "i don't think so"
+          ],
+          "acceptPt": [
+            "nao",
+            "nao estou",
+            "sem febre"
+          ],
+          "next": "rx"
+        }
+      ]
+    },
+    {
+      "id": "rx",
+      "say": {
+        "text": "OK. Take this medicine twice a day and drink a lot of water.",
+        "pt": "Certo. Tome este remédio duas vezes por dia e beba bastante água."
+      },
+      "hint": "Pergunte se pode trabalhar amanhã.",
+      "replies": [
+        {
+          "say": "Can I go to work tomorrow?",
+          "pt": "Posso trabalhar amanhã?",
+          "accept": [
+            "can i work tomorrow",
+            "may i go to work tomorrow",
+            "work tomorrow"
+          ],
+          "acceptPt": [
+            "posso trabalhar amanha",
+            "posso ir trabalhar amanha"
+          ],
+          "next": "rest"
+        }
+      ]
+    },
+    {
+      "id": "rest",
+      "say": {
+        "text": "Better rest for a day. Come back if you don't feel better.",
+        "pt": "Melhor descansar um dia. Volte se não melhorar."
+      },
+      "hint": "Agradeça ao médico.",
+      "replies": [
+        {
+          "say": "Thank you, doctor.",
+          "pt": "Obrigado, doutor.",
+          "accept": [
+            "thanks doctor",
+            "thank you",
+            "thank you very much"
+          ],
+          "acceptPt": [
+            "obrigado doutor",
+            "obrigada doutor",
+            "obrigado"
+          ],
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "say": {
+        "text": "You're welcome. Get well soon!",
+        "pt": "De nada. Melhoras!"
+      }
+    }
+  ]
+}

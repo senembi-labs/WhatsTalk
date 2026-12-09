@@ -1,0 +1,256 @@
+{
+  "id": "en-07-shopping",
+  "language": "en-US",
+  "base": "pt-BR",
+  "title": "Fazendo compras",
+  "contact": {
+    "name": "Mia",
+    "avatar": "M",
+    "status": "vendedora da City Style"
+  },
+  "start": "hi",
+  "blocks": [
+    {
+      "id": "hi",
+      "say": {
+        "text": "Hi! Are you looking for anything in particular?",
+        "pt": "Oi! Procura alguma coisa em especial?"
+      },
+      "hint": "Diga que procura uma camiseta ou que só está olhando.",
+      "replies": [
+        {
+          "say": "I'm looking for a T-shirt.",
+          "pt": "Estou procurando uma camiseta.",
+          "accept": [
+            "a t shirt please",
+            "i need a t shirt",
+            "looking for a t-shirt",
+            "a shirt"
+          ],
+          "acceptPt": [
+            "procuro uma camiseta",
+            "estou procurando uma camiseta",
+            "quero uma camiseta"
+          ],
+          "next": "size"
+        },
+        {
+          "say": "I'm just looking, thanks.",
+          "pt": "Só estou olhando, obrigado.",
+          "accept": [
+            "just looking",
+            "just browsing",
+            "i'm only looking"
+          ],
+          "acceptPt": [
+            "so estou olhando",
+            "so olhando"
+          ],
+          "next": "browse"
+        }
+      ]
+    },
+    {
+      "id": "browse",
+      "say": {
+        "text": "No problem. Let me know if you need help. … Did you find anything?",
+        "pt": "Sem problema. Me avise se precisar. … Achou alguma coisa?"
+      },
+      "hint": "Diga que gostou desta camiseta.",
+      "replies": [
+        {
+          "say": "I like this T-shirt.",
+          "pt": "Gostei desta camiseta.",
+          "accept": [
+            "this t shirt",
+            "i like this one",
+            "i like this shirt"
+          ],
+          "acceptPt": [
+            "gostei desta camiseta",
+            "gostei dessa"
+          ],
+          "next": "size"
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "say": {
+        "text": "What size do you wear?",
+        "pt": "Qual é o seu tamanho?"
+      },
+      "hint": "Diga o seu tamanho.",
+      "replies": [
+        {
+          "say": "Medium, please.",
+          "pt": "Médio, por favor.",
+          "accept": [
+            "medium",
+            "size medium",
+            "m please",
+            "a medium"
+          ],
+          "acceptPt": [
+            "medio",
+            "tamanho medio",
+            "m"
+          ],
+          "next": "color"
+        },
+        {
+          "say": "Large, please.",
+          "pt": "Grande, por favor.",
+          "accept": [
+            "large",
+            "size large",
+            "l please",
+            "a large"
+          ],
+          "acceptPt": [
+            "grande",
+            "tamanho grande",
+            "g"
+          ],
+          "next": "color"
+        }
+      ]
+    },
+    {
+      "id": "color",
+      "say": {
+        "text": "We have it in black and white. Which color do you prefer?",
+        "pt": "Temos em preto e branco. Qual cor você prefere?"
+      },
+      "hint": "Escolha a cor.",
+      "replies": [
+        {
+          "say": "Black, please.",
+          "pt": "Preta, por favor.",
+          "accept": [
+            "black",
+            "the black one",
+            "in black"
+          ],
+          "acceptPt": [
+            "preta",
+            "a preta",
+            "preto"
+          ],
+          "next": "try"
+        },
+        {
+          "say": "White, please.",
+          "pt": "Branca, por favor.",
+          "accept": [
+            "white",
+            "the white one",
+            "in white"
+          ],
+          "acceptPt": [
+            "branca",
+            "a branca",
+            "branco"
+          ],
+          "next": "try"
+        }
+      ]
+    },
+    {
+      "id": "try",
+      "say": {
+        "text": "Here you go. Would you like to try it on?",
+        "pt": "Aqui está. Quer experimentar?"
+      },
+      "hint": "Pergunte onde fica o provador ou quanto custa.",
+      "replies": [
+        {
+          "say": "Where is the fitting room?",
+          "pt": "Onde fica o provador?",
+          "accept": [
+            "where's the fitting room",
+            "fitting room please",
+            "where can i try it on"
+          ],
+          "acceptPt": [
+            "onde fica o provador",
+            "onde e o provador"
+          ],
+          "next": "fit"
+        },
+        {
+          "say": "How much is it?",
+          "pt": "Quanto custa?",
+          "accept": [
+            "how much",
+            "what's the price",
+            "how much does it cost"
+          ],
+          "acceptPt": [
+            "quanto custa",
+            "qual o preco"
+          ],
+          "next": "price"
+        }
+      ]
+    },
+    {
+      "id": "fit",
+      "say": {
+        "text": "It's over there, on the right. … How does it fit?",
+        "pt": "Fica ali, à direita. … Como ficou?"
+      },
+      "hint": "Diga que serviu e pergunte o preço.",
+      "replies": [
+        {
+          "say": "It fits well. How much is it?",
+          "pt": "Serviu bem. Quanto custa?",
+          "accept": [
+            "it fits how much",
+            "perfect how much is it",
+            "how much is it"
+          ],
+          "acceptPt": [
+            "serviu quanto custa",
+            "ficou bom quanto custa",
+            "quanto custa"
+          ],
+          "next": "price"
+        }
+      ]
+    },
+    {
+      "id": "price",
+      "say": {
+        "text": "It's twenty dollars.",
+        "pt": "Custa vinte dólares."
+      },
+      "hint": "Diga que vai levar.",
+      "replies": [
+        {
+          "say": "I'll take it.",
+          "pt": "Vou levar.",
+          "accept": [
+            "i will take it",
+            "ok i'll take it",
+            "i want it",
+            "i'll buy it"
+          ],
+          "acceptPt": [
+            "vou levar",
+            "eu levo",
+            "vou comprar"
+          ],
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "say": {
+        "text": "Great! You can pay at the register. Thanks for shopping with us!",
+        "pt": "Ótimo! Pode pagar no caixa. Obrigada pela compra!"
+      }
+    }
+  ]
+}

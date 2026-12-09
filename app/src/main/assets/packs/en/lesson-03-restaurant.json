@@ -1,0 +1,256 @@
+{
+  "id": "en-03-restaurant",
+  "language": "en-US",
+  "base": "pt-BR",
+  "title": "No restaurante",
+  "contact": {
+    "name": "Sofia",
+    "avatar": "S",
+    "status": "garçonete do Green Fork"
+  },
+  "start": "table",
+  "blocks": [
+    {
+      "id": "table",
+      "say": {
+        "text": "Good evening! Table for how many?",
+        "pt": "Boa noite! Mesa para quantas pessoas?"
+      },
+      "hint": "Diga para quantas pessoas.",
+      "replies": [
+        {
+          "say": "A table for two, please.",
+          "pt": "Uma mesa para dois, por favor.",
+          "accept": [
+            "for two please",
+            "table for 2 please",
+            "for 2",
+            "two people"
+          ],
+          "acceptPt": [
+            "para dois",
+            "mesa para dois",
+            "duas pessoas"
+          ],
+          "next": "drink"
+        },
+        {
+          "say": "Just me, please.",
+          "pt": "Só eu, por favor.",
+          "accept": [
+            "just one",
+            "for one please",
+            "only me",
+            "table for one"
+          ],
+          "acceptPt": [
+            "so eu",
+            "uma pessoa",
+            "mesa para um"
+          ],
+          "next": "drink"
+        }
+      ]
+    },
+    {
+      "id": "drink",
+      "say": {
+        "text": "Follow me, please. Can I get you something to drink?",
+        "pt": "Me acompanhe, por favor. Posso trazer algo para beber?"
+      },
+      "hint": "Peça uma bebida.",
+      "replies": [
+        {
+          "say": "Water, please.",
+          "pt": "Água, por favor.",
+          "accept": [
+            "a water please",
+            "some water please",
+            "just water"
+          ],
+          "acceptPt": [
+            "agua por favor",
+            "uma agua"
+          ],
+          "next": "order"
+        },
+        {
+          "say": "A soda, please.",
+          "pt": "Um refrigerante, por favor.",
+          "accept": [
+            "a coke please",
+            "coke please",
+            "soda please"
+          ],
+          "acceptPt": [
+            "um refrigerante",
+            "uma coca"
+          ],
+          "next": "order"
+        }
+      ]
+    },
+    {
+      "id": "order",
+      "say": {
+        "text": "Here you are. Are you ready to order?",
+        "pt": "Aqui está. Já quer fazer o pedido?"
+      },
+      "hint": "Peça um prato ou peça mais tempo.",
+      "replies": [
+        {
+          "say": "I'll have the chicken, please.",
+          "pt": "Vou querer o frango, por favor.",
+          "accept": [
+            "the chicken please",
+            "chicken please",
+            "i would like the chicken"
+          ],
+          "acceptPt": [
+            "quero o frango",
+            "o frango por favor"
+          ],
+          "next": "side"
+        },
+        {
+          "say": "I'd like the fish, please.",
+          "pt": "Eu gostaria do peixe, por favor.",
+          "accept": [
+            "the fish please",
+            "fish please",
+            "i'll have the fish"
+          ],
+          "acceptPt": [
+            "quero o peixe",
+            "o peixe por favor"
+          ],
+          "next": "side"
+        },
+        {
+          "say": "Can I have a few more minutes?",
+          "pt": "Posso ter mais alguns minutos?",
+          "accept": [
+            "a few more minutes please",
+            "not yet",
+            "i need more time"
+          ],
+          "acceptPt": [
+            "mais alguns minutos",
+            "ainda nao",
+            "preciso de mais tempo"
+          ],
+          "next": "wait"
+        }
+      ]
+    },
+    {
+      "id": "wait",
+      "say": {
+        "text": "Of course. Take your time. … Ready now?",
+        "pt": "Claro. Fique à vontade. … Pronto agora?"
+      },
+      "hint": "Agora peça um prato.",
+      "replies": [
+        {
+          "say": "Yes, I'll have the chicken.",
+          "pt": "Sim, vou querer o frango.",
+          "accept": [
+            "the chicken please",
+            "chicken please",
+            "yes the chicken"
+          ],
+          "acceptPt": [
+            "sim o frango",
+            "quero o frango"
+          ],
+          "next": "side"
+        },
+        {
+          "say": "Yes, the fish, please.",
+          "pt": "Sim, o peixe, por favor.",
+          "accept": [
+            "the fish please",
+            "fish please",
+            "i'll have the fish"
+          ],
+          "acceptPt": [
+            "sim o peixe",
+            "quero o peixe"
+          ],
+          "next": "side"
+        }
+      ]
+    },
+    {
+      "id": "side",
+      "say": {
+        "text": "Good choice. Rice or fries on the side?",
+        "pt": "Boa escolha. Arroz ou batata frita de acompanhamento?"
+      },
+      "hint": "Escolha o acompanhamento.",
+      "replies": [
+        {
+          "say": "Rice, please.",
+          "pt": "Arroz, por favor.",
+          "accept": [
+            "rice",
+            "with rice",
+            "rice please"
+          ],
+          "acceptPt": [
+            "arroz",
+            "com arroz"
+          ],
+          "next": "check"
+        },
+        {
+          "say": "Fries, please.",
+          "pt": "Batata frita, por favor.",
+          "accept": [
+            "fries",
+            "french fries",
+            "with fries"
+          ],
+          "acceptPt": [
+            "batata frita",
+            "com batata frita"
+          ],
+          "next": "check"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "say": {
+        "text": "… How was everything?",
+        "pt": "… Estava tudo bem?"
+      },
+      "hint": "Elogie a comida e peça a conta.",
+      "replies": [
+        {
+          "say": "It was delicious. Can I have the check, please?",
+          "pt": "Estava delicioso. Pode trazer a conta, por favor?",
+          "accept": [
+            "it was delicious the check please",
+            "delicious can i have the bill",
+            "the check please",
+            "the bill please"
+          ],
+          "acceptPt": [
+            "estava delicioso a conta por favor",
+            "a conta por favor",
+            "estava otimo a conta"
+          ],
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "say": {
+        "text": "Thank you! Here's your check. Have a good night!",
+        "pt": "Obrigada! Aqui está a conta. Boa noite!"
+      }
+    }
+  ]
+}

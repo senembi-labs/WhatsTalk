@@ -1,0 +1,212 @@
+{
+  "id": "en-05-hotel",
+  "language": "en-US",
+  "base": "pt-BR",
+  "title": "No hotel",
+  "contact": {
+    "name": "Olivia",
+    "avatar": "O",
+    "status": "recepção do Harbor Hotel"
+  },
+  "start": "hello",
+  "blocks": [
+    {
+      "id": "hello",
+      "say": {
+        "text": "Welcome to the Harbor Hotel. How can I help you?",
+        "pt": "Bem-vindo ao Harbor Hotel. Como posso ajudar?"
+      },
+      "hint": "Diga que tem uma reserva.",
+      "replies": [
+        {
+          "say": "I have a reservation.",
+          "pt": "Eu tenho uma reserva.",
+          "accept": [
+            "i have a booking",
+            "i'd like to check in",
+            "check in please",
+            "i have a reservation please"
+          ],
+          "acceptPt": [
+            "tenho uma reserva",
+            "quero fazer check in"
+          ],
+          "next": "name"
+        }
+      ]
+    },
+    {
+      "id": "name",
+      "say": {
+        "text": "Great. What's the name on the reservation?",
+        "pt": "Ótimo. Em que nome está a reserva?"
+      },
+      "hint": "Diga o seu nome.",
+      "replies": [
+        {
+          "say": "It's under Lucas Souza.",
+          "pt": "Está no nome de Lucas Souza.",
+          "accept": [
+            "lucas souza",
+            "under souza",
+            "the name is souza"
+          ],
+          "acceptPt": [
+            "no nome de lucas souza",
+            "lucas souza"
+          ],
+          "next": "nights"
+        },
+        {
+          "say": "It's under Ana Silva.",
+          "pt": "Está no nome de Ana Silva.",
+          "accept": [
+            "ana silva",
+            "under silva",
+            "the name is silva"
+          ],
+          "acceptPt": [
+            "no nome de ana silva",
+            "ana silva"
+          ],
+          "next": "nights"
+        }
+      ]
+    },
+    {
+      "id": "nights",
+      "say": {
+        "text": "Found it. Three nights, is that right?",
+        "pt": "Encontrei. Três noites, certo?"
+      },
+      "hint": "Confirme ou corrija.",
+      "replies": [
+        {
+          "say": "Yes, that's right.",
+          "pt": "Sim, está certo.",
+          "accept": [
+            "yes",
+            "that's correct",
+            "yes three nights",
+            "right"
+          ],
+          "acceptPt": [
+            "sim esta certo",
+            "isso mesmo",
+            "sim"
+          ],
+          "next": "breakfast"
+        },
+        {
+          "say": "No, just two nights.",
+          "pt": "Não, só duas noites.",
+          "accept": [
+            "no two nights",
+            "only two nights",
+            "two nights please"
+          ],
+          "acceptPt": [
+            "nao so duas noites",
+            "duas noites"
+          ],
+          "next": "fixed"
+        }
+      ]
+    },
+    {
+      "id": "fixed",
+      "say": {
+        "text": "Sorry about that. I've changed it to two nights.",
+        "pt": "Desculpe. Mudei para duas noites."
+      },
+      "hint": "Agradeça.",
+      "replies": [
+        {
+          "say": "Thank you.",
+          "pt": "Obrigado.",
+          "accept": [
+            "thanks",
+            "thank you very much",
+            "ok thanks"
+          ],
+          "acceptPt": [
+            "obrigado",
+            "obrigada"
+          ],
+          "next": "breakfast"
+        }
+      ]
+    },
+    {
+      "id": "breakfast",
+      "say": {
+        "text": "Breakfast is from seven to ten. Do you need anything else?",
+        "pt": "O café da manhã é das sete às dez. Precisa de mais alguma coisa?"
+      },
+      "hint": "Pergunte a senha do Wi-Fi ou diga que não precisa de nada.",
+      "replies": [
+        {
+          "say": "What's the Wi-Fi password?",
+          "pt": "Qual é a senha do Wi-Fi?",
+          "accept": [
+            "wifi password",
+            "what is the wifi password",
+            "the wifi password please"
+          ],
+          "acceptPt": [
+            "qual e a senha do wifi",
+            "senha do wifi"
+          ],
+          "next": "wifi"
+        },
+        {
+          "say": "No, that's all. Thank you.",
+          "pt": "Não, é só isso. Obrigado.",
+          "accept": [
+            "no thanks",
+            "that's all thanks",
+            "no thank you"
+          ],
+          "acceptPt": [
+            "nao e so isso",
+            "nao obrigado",
+            "so isso obrigado"
+          ],
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "wifi",
+      "say": {
+        "text": "It's on the card with your key. Your room is on the fifth floor.",
+        "pt": "Está no cartão junto com a chave. Seu quarto fica no quinto andar."
+      },
+      "hint": "Agradeça.",
+      "replies": [
+        {
+          "say": "Great, thank you!",
+          "pt": "Ótimo, obrigado!",
+          "accept": [
+            "thank you",
+            "thanks",
+            "great thanks"
+          ],
+          "acceptPt": [
+            "otimo obrigado",
+            "obrigado",
+            "obrigada"
+          ],
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "say": {
+        "text": "Enjoy your stay!",
+        "pt": "Aproveite a estadia!"
+      }
+    }
+  ]
+}
