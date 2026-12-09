@@ -76,6 +76,9 @@ dependencies {
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.androidx.material3)
     implementation(libs.androidx.material.icons.core)
+    // O AdMob/UMP puxa um androidx.fragment antigo (< 1.3.0); o registerForActivityResult do
+    // microfone exige 1.3.0+ (lint InvalidFragmentVersionForActivityResult no release).
+    implementation(libs.androidx.fragment.ktx)
     implementation(libs.play.services.ads)
     implementation(libs.user.messaging.platform)
     debugImplementation(libs.androidx.ui.tooling)
